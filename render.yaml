@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: rabbani-barkat-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BARKAT_API_TOKEN
+        sync: false
+      - key: BARKAT_API_BASE
+        value: https://pay.babarkat.com
+      - key: ADMIN_PHONES
+        value: "09043205853"
